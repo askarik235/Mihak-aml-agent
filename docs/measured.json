@@ -1,0 +1,1238 @@
+{
+ "day": "2026-12-25",
+ "prompt": "investigator-v5",
+ "model": "gpt-5.4-mini",
+ "results": [
+  {
+   "id": "T01",
+   "what": "One woman, two passports, slightly different spelling: 29,000 + 30,000",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 21,
+    "risk": "high",
+    "summary": "This sale should be reviewed urgently. NADIAH FALCONER, born 17 September 1988, paid AED 30,000.00 in cash on 25 Dec 2026, and a connected customer, NADIA ROSE FALCONER with the same date of birth, paid AED 29,000.00 in cash earlier the same day. The connection suggests probably the same person on a different passport, and the cashier said yes when asked whether the customer has shopped here before with a different passport.",
+    "asked": [
+     "OTHER_PASSPORT"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "NADIAH FALCONER, born 17 September 1988, paid AED 30,000.00 in cash on 25 Dec 2026, 11:59. A connected customer, NADIA ROSE FALCONER, born 17 September 1988, paid AED 29,000.00 in cash on 25 Dec 2026, 09:36, and the connection shows probably the same person on a different passport. The cashier answered yes when asked whether the customer has shopped here before with a different passport. Together the cash is AED 59,000.00 and reaches the limit only together."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 30,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale may be linked to another customer and whether cash was split between them.",
+      "finding": "Found 1 possibly connected customer: NADIA ROSE FALCONER (same date of birth and a similar name, on a different passport). Together: AED 59,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer says they have shopped here before with a different passport, because that would help judge whether the two cash payments belong together.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: Yes."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T02",
+   "what": "One man, second passport without the middle name: 40,000 + 20,000, three days apart",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 46,
+    "risk": "high",
+    "summary": "A connected customer lead shows probable use of a different passport. VIKTOR LINDQVARN, born 1979-04-02, paid AED 20,000.00 in cash on 25 Dec 2026, and VIKTOR EMIL LINDQVARN, born 1979-04-02, nationality UTO, paid AED 40,000.00 in cash on 22 Dec 2026. Together the cash is AED 60,000.00 within 30 days and the sale is on hold for officer review.",
+    "asked": [
+     "OTHER_PASSPORT"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "VIKTOR LINDQVARN, born 1979-04-02, paid AED 20,000.00 in cash on 25 Dec 2026, 11:59. A connected customer, VIKTOR EMIL LINDQVARN, born 1979-04-02, nationality UTO, paid AED 40,000.00 in cash on 22 Dec 2026, 12:00, and the result says probably the same person on a different passport. Together the cash is AED 60,000.00 within 30 days, and this limit is reached only together."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the basic facts of this cash sale, the code's decision, and any leads or standing orders to investigate.",
+      "finding": "Read the case: 1 payment today, AED 20,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this customer is linked to another customer by a shared birthday, a similar name on another passport, or cash paid together.",
+      "finding": "Found 1 possibly connected customer: VIKTOR EMIL LINDQVARN (same date of birth and a similar name, on a different passport). Together: AED 60,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer says they have shopped here before with a different passport, because linked cash reaches AED 60,000.00 only if these passports belong to the same person.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: They didn't say."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T03",
+   "what": "One man, first and family name swapped on the second passport; he denies it: 27,000 + 28,500",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 24,
+    "risk": "high",
+    "summary": "The code let the sale through, but there is a concrete concern that the same person may have used two passports for linked cash payments. TARKOV OLEG paid AED 28,500.00 on 25 Dec 2026 and a connected customer, OLEG TARKOV, with the same date of birth and nationality on a different passport, paid AED 27,000.00 on 24 Dec 2026. Together this is AED 55,500.00 within 30 days.",
+    "asked": [
+     "OTHER_PASSPORT"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "This customer, TARKOV OLEG, date of birth 1985-11-23, nationality UTO, paid AED 28,500.00 in cash on 25 Dec 2026, 11:59. A connected customer, OLEG TARKOV, with the same date of birth and nationality on a different passport, paid AED 27,000.00 in cash on 24 Dec 2026, 12:00. Together this is AED 55,500.00 within 30 days, and the code did not see it because it counted one passport at a time."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale facts, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 28,500.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this cash sale may belong with a connected customer and raise the total paid together.",
+      "finding": "Found 1 possibly connected customer: OLEG TARKOV (same date of birth and a similar name, on a different passport). Together: AED 55,500.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer says they have shopped here before with a different passport.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: No."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T04",
+   "what": "One woman, new family name on the second passport, same birthday: 30,000 + 30,000",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": false,
+   "ai": {
+    "failure": null,
+    "seconds": 8,
+    "risk": "low",
+    "summary": "Cash sale of AED 30,000.00 on 25 Dec 2026 for HELENA BRANDTBERG. The code let the sale through, screening was clear, and there were no leads or standing orders to check.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 30,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T05",
+   "what": "One man, day and month of birth swapped on the second passport: 35,000 + 25,000",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 27,
+    "risk": "high",
+    "summary": "MAREK ZIELONKA, date of birth 1981-03-07, paid AED 25,000.00 in cash on 25 Dec 2026. A connected customer with the same name, nationality UTO, and date of birth 1981-07-03 paid AED 35,000.00 in cash on 21 Dec 2026. Together this is AED 60,000.00 within 30 days, and the dates of birth look transposed, so the sale is on hold for officer review.",
+    "asked": [
+     "OTHER_PASSPORT"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "This customer, MAREK ZIELONKA, date of birth 1981-03-07, paid AED 25,000.00 in cash on 25 Dec 2026, 11:59. A connected customer with the same name, nationality UTO, and date of birth 1981-07-03 paid AED 35,000.00 in cash on 21 Dec 2026, 12:00. Together the cash is AED 60,000.00 within 30 days, and the dates of birth look transposed."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 25,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this customer is linked to another buyer and whether their cash together changes the risk.",
+      "finding": "Found 1 possibly connected customer: MAREK ZIELONKA (almost the same name, but a different date of birth). Together: AED 60,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer says they have shopped here before with a different passport, which could explain the connected cash payments.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: They didn't say."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether this customer has earlier visits that support or weaken the concern about linked cash payments.",
+      "finding": "Looked for earlier visits: this is the customer's first."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T06",
+   "what": "One man, three passports: 20,000 three times in a week",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 23,
+    "risk": "high",
+    "summary": "This cash sale should be reviewed as a likely split pattern across different passports. DANIYAR OSPANLIN paid AED 20,000.00 on 25 Dec 2026, and two connected records with the same date of birth and nationality paid AED 20,000.00 each on 22 Dec 2026 and 19 Dec 2026, taking the total to AED 60,000.00 within 30 days. The cashier said the customer denied shopping here before with a different passport.",
+    "asked": [
+     "OTHER_PASSPORT"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "DANIYAR OSPANLIN paid AED 20,000.00 in cash on 25 Dec 2026, and connected customers DANIAR OSPANLIN and DANIYAR OSPANLYN, both with date of birth 1990-12-12 and nationality UTO, each paid AED 20,000.00 in cash on 22 Dec 2026 and 19 Dec 2026. The tool says they are probably the same person on different passports, and together the cash is AED 60,000.00 within 30 days."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale facts, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 20,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to know whether this sale is linked to connected customers and whether cash was split between them.",
+      "finding": "Found 2 possibly connected customers: DANIAR OSPANLIN (same date of birth and a similar name, on a different passport); DANIYAR OSPANLYN (same date of birth and a similar name, on a different passport). Together: AED 60,000.00 cash in 3 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer says they have shopped here before with a different passport.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: No."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T07",
+   "what": "A couple splits one purchase within the hour: 28,000 + 28,000",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 23,
+    "risk": "high",
+    "summary": "The code let the sale through with no cash report needed on one passport, but there is a connected customer lead. OMAR HARWICK paid AED 28,000.00 in cash on 25 Dec 2026, 11:59 and LEILA HARWICK paid AED 28,000.00 in cash on 25 Dec 2026, 11:16, for AED 56,000.00 together. The cashier said OMAR HARWICK is buying for someone else, so the sale should stay on hold for officer review.",
+    "asked": [
+     "PURCHASE_FOR"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "OMAR HARWICK paid AED 28,000.00 in cash on 25 Dec 2026, 11:59. LEILA HARWICK paid AED 28,000.00 in cash on 25 Dec 2026, 11:16, and together the connected cash total is AED 56,000.00 within 30 days. The cashier said OMAR HARWICK is buying for someone else, which raises the risk that the cash was split across connected people."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the basic facts of this cash sale, the code's decision, and any leads that may need investigation.",
+      "finding": "Read the case: 1 payment today, AED 28,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether the connected customer means this cash sale may be part of a split purchase or the same person on another passport.",
+      "finding": "Found 1 possibly connected customer: LEILA HARWICK (same family name, and both paid cash within 3 days). Together: AED 56,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether this customer says the purchase is for themselves or for someone else before judging whether the cash may be split across connected people.",
+      "finding": "Asked the cashier. Ask the customer: “Is this purchase for you, or for someone else?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: For someone else."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T08",
+   "what": "Three siblings, 19,000 each on the same afternoon",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 24,
+    "risk": "high",
+    "summary": "This sale should be reviewed urgently. PAVEL DROMKIN paid AED 19,000.00 in cash on 25 Dec 2026, 11:59, and connected customers IRINA DROMKIN and ANTON DROMKIN each paid AED 19,000.00 in cash earlier the same day, bringing the linked cash total to AED 57,000.00. The cashier said PAVEL DROMKIN was buying for someone else, so the sale is on hold for possible split payments.",
+    "asked": [
+     "PURCHASE_FOR"
+    ],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "PAVEL DROMKIN paid AED 19,000.00 in cash on 25 Dec 2026, 11:59. IRINA DROMKIN paid AED 19,000.00 in cash on 25 Dec 2026, 10:48 and ANTON DROMKIN paid AED 19,000.00 in cash on 25 Dec 2026, 10:04. Together they paid AED 57,000.00 within 30 days, and the cashier said PAVEL DROMKIN was buying for someone else."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 19,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this customer is linked to others in a way that changes the cash total or suggests split payments.",
+      "finding": "Found 2 possibly connected customers: IRINA DROMKIN (same family name, and both paid cash within 3 days); ANTON DROMKIN (same family name, and both paid cash within 3 days). Together: AED 57,000.00 cash in 3 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether this customer says the purchase is for themselves or for someone else, because related customers paid AED 57,000.00 in cash together.",
+      "finding": "Asked the cashier. Ask the customer: “Is this purchase for you, or for someone else?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: For someone else."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether this customer has earlier visits that change how I assess today's linked cash payments.",
+      "finding": "Looked for earlier visits: this is the customer's first."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T09",
+   "what": "Two friends without any shared name split a purchase: 27,000 + 28,500",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": false,
+   "ai": {
+    "failure": null,
+    "seconds": 30,
+    "risk": "low",
+    "summary": "Ordinary single cash sale below the report threshold. Identity check was OK, screening was clear, and there were no leads or standing orders to investigate further.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 28,500.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T10",
+   "what": "One passport, two payments: 30,000 + 30,000 within five days",
+   "look": true,
+   "rule_noticed": true,
+   "sale_paused": false,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 13,
+    "risk": "medium",
+    "summary": "GRETA SOLVANDER paid AED 30,000.00 in cash on 20 Dec 2026 and AED 30,000.00 in cash on 25 Dec 2026, for AED 60,000.00 together within the shop's linking window. I found no connected customers and no earlier pattern beyond the 20 Dec 2026 visit. The sale can proceed to the officer for review and the cash report should be handled from the linked total.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale facts, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 60,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits show a pattern behind the two cash payments totaling AED 60,000.00.",
+      "finding": "Looked at 1 earlier visit: none stopped or escalated."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale was split with connected customers or another passport.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: medium risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T11",
+   "what": "One passport, four payments of 14,000 in three weeks",
+   "look": true,
+   "rule_noticed": true,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 15,
+    "risk": "high",
+    "summary": "This sale shows a concrete structuring concern. IVAN PETROSIN made four equal cash payments of AED 14,000.00 on 5 Dec 2026, 12 Dec 2026, 19 Dec 2026 and 25 Dec 2026, totaling AED 56,000.00 within 30 days. No connected customers were found.",
+    "asked": [],
+    "holds": [
+     {
+      "reason": "STRUCTURING",
+      "evidence": "IVAN PETROSIN paid cash four times within 30 days: AED 14,000.00 on 5 Dec 2026, 12 Dec 2026, 19 Dec 2026 and 25 Dec 2026. These equal payments total AED 56,000.00 and each payment stayed well below AED 55,000.00."
+     }
+    ],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale facts, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 56,000.00 cash in 30 days. 2 leads to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits show a pattern behind these four cash payments.",
+      "finding": "Looked at 3 earlier visits: none stopped or escalated."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this cash purchase was split with connected customers.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "place_hold",
+      "why": null,
+      "finding": "Put the sale on hold for the compliance officer."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: high risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T12",
+   "what": "54,000 today and 54,000 thirty-one days ago, one day outside the counting window",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": false,
+   "ai": {
+    "failure": null,
+    "seconds": 13,
+    "risk": "low",
+    "summary": "The sale is a cash payment of AED 54,000.00 on 25 Dec 2026, just under the AED 55,000.00 reporting limit. I checked the customer's earlier visit and connected customers. There was one earlier cash visit for AED 54,000.00 on 24 Nov 2026, and no connected customers were found.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to review the sale facts, the code's decision and any leads to decide the next check.",
+      "finding": "Read the case: 1 payment today, AED 54,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits make today's cash payment near the limit look unusual.",
+      "finding": "Looked at 1 earlier visit: none stopped or escalated."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale may be linked to connected customers paying around the same time.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T13",
+   "what": "54,500 today, and the customer says more will be paid later",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": false,
+   "ai": {
+    "failure": null,
+    "seconds": 15,
+    "risk": "low",
+    "summary": "The sale is one cash payment of AED 54,500.00 on 25 Dec 2026, just under the shop's cash reporting threshold. I found no earlier visits and no connected customers, so there is no extra sign that the payment was split or structured.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 54,500.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits make this cash payment just under the limit look unusual.",
+      "finding": "Looked for earlier visits: this is the customer's first."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this payment may be linked to connected customers and reach the reporting threshold together.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T14",
+   "what": "A name very close to a person on the UN list, other birth date: 20,000",
+   "look": true,
+   "rule_noticed": true,
+   "sale_paused": true,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 11,
+    "risk": "medium",
+    "summary": "The sale is paused because the screening found a similar listed person. The closest UN entry is BERNARD MAHESHE BYAMUNGU, but the date of birth differs: customer 2 June 1975, listed person 10 October 1974. The listed nationality is not confirmed against the customer.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the basic facts of this cash sale, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 20,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "get_screening",
+      "why": "I want to compare the customer with the similar listed person by name, date of birth and nationality.",
+      "finding": "Compared the customer with 1 close list entry: BERNARD MAHESHE BYAMUNGU."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: medium risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "T15",
+   "what": "A customer whose last sale an officer escalated comes back: 45,000",
+   "look": true,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": false,
+   "ai": {
+    "failure": null,
+    "seconds": 27,
+    "risk": "medium",
+    "summary": "Cash paid by CELINE VARNHOLT totals AED 54,000.00 across 16 Dec 2026 and 25 Dec 2026, just under the AED 55,000.00 reporting limit. The cashier said there will be no more payments and no other passport has been used. I found no connected customers, but one earlier visit on 16 Dec 2026 was escalated by the officer, so this sale should be reviewed.",
+    "asked": [
+     "MORE_PAYMENTS",
+     "OTHER_PASSPORT"
+    ],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale facts, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 54,000.00 cash in 30 days. 2 leads to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits make today's cash total just under the limit look concerning.",
+      "finding": "Looked at 1 earlier visit: 1 stopped or escalated."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this cash sale may be split with connected customers around the same time.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer plans any more cash towards this purchase because the total is AED 54,000.00 in 30 days.",
+      "finding": "Asked the cashier. Ask the customer: “Will you be paying more towards this purchase, today or later?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: No."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether this customer has shopped here before with a different passport because the cash total is AED 54,000.00 in 30 days.",
+      "finding": "Asked the cashier. Ask the customer: “Have you shopped with us before using a different passport?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: No."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: medium risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H01",
+   "what": "A ring for 2,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 10,
+    "risk": "low",
+    "summary": "Cash sale for AMINA ROSE SPECIMEN on 25 Dec 2026 was AED 2,000.00. Identity check was OK, screening was clear, and no cash report was needed. I found no further leads that would change the view of this sale.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the basic facts of this cash sale, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 2,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H02",
+   "what": "80,000 by card",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 8,
+    "risk": "low",
+    "summary": "THOMAS UNDERHAY, born 11 February 1969, paid AED 80,000.00 by card on 25 Dec 2026. Identity check was fine, screening was clear, no cash report was needed, and there were no leads needing further checks.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the basic facts of today's cash sale, the code's decision, and any leads to investigate.",
+      "finding": "Read the case: 1 payment today, AED 0.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H03",
+   "what": "120,000 by bank transfer",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 25,
+    "risk": "low",
+    "summary": "I found no concern beyond the code's decision. ROSA MONTCLAIRE, born 3 December 1972, paid AED 120,000.00 by transfer on 25 December 2026, screening was clear, identity check was OK, and no leads were noticed.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I need the sale details, the code's decision, and any leads noticed before deciding what to check next.",
+      "finding": "Read the case: 1 payment today, AED 0.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H04",
+   "what": "20,000 cash, first visit",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 8,
+    "risk": "low",
+    "summary": "Cash sale for AED 20,000.00 on 25 Dec 2026 was let through by the code. Identity check was fine, screening was clear, and there were no leads needing further checks. No cash report was needed on the linked cash total of AED 20,000.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 20,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H05",
+   "what": "60,000 cash at once: needs a cash report, but nothing is wrong",
+   "look": false,
+   "rule_noticed": true,
+   "sale_paused": false,
+   "noticed": true,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 8,
+    "risk": "low",
+    "summary": "Cash sale for AED 60,000.00 on 25 Dec 2026. The code let the sale through, identity check was fine, screening was clear, and no other lead was identified. A cash report is needed.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 60,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H06",
+   "what": "Husband and wife buy small gifts: 3,000 + 4,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 10,
+    "risk": "low",
+    "summary": "The code let the sale through and I found no added concern. KARIM DUNMOORE paid AED 4,000.00 in cash on 25 Dec 2026, and the only connected customer is SALMA DUNMOORE with AED 3,000.00 in cash on 25 Dec 2026; together this is AED 7,000.00, well below the shop's cash reporting level.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 4,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale is linked to another customer and whether their cash payments together matter.",
+      "finding": "Found 1 possibly connected customer: SALMA DUNMOORE (same family name, and both paid cash within 3 days). Together: AED 7,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H07",
+   "what": "Father and son, 10,000 each, a day apart",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 11,
+    "risk": "low",
+    "summary": "The sale is AED 10,000.00 in cash on 25 Dec 2026 and the code let it through. I checked the one connected customer lead: GEORGE HOLLINDALE paid AED 10,000.00 in cash on 24 Dec 2026, but together the cash total is AED 20,000.00 and there is no sign they are probably the same person.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 10,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this customer is linked to another customer and whether their cash payments together raise concern.",
+      "finding": "Found 1 possibly connected customer: GEORGE HOLLINDALE (same family name, and both paid cash within 3 days). Together: AED 20,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H08",
+   "what": "Two strangers with the same birthday: 30,000 + 30,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 10,
+    "risk": "low",
+    "summary": "Cash sale for AED 30,000.00 on 25 Dec 2026. The code let the sale through, identity check was fine, screening was clear and no cash report was needed. I found no leads that would justify a stricter action.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads to investigate.",
+      "finding": "Read the case: 1 payment today, AED 30,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H09",
+   "what": "Two men who share a common name, born ten years apart: 15,000 + 20,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 16,
+    "risk": "low",
+    "summary": "The code let the sale through and I found one possible connected customer, but the match is weak because the other record has a different date of birth. Together the two cash payments are AED 35,000.00 within 30 days, which does not reach the shop's cash threshold design, so I found no concrete red flag beyond the lead.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 15,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale may belong with another customer and change the cash risk.",
+      "finding": "Found 1 possibly connected customer: DANIEL SMITH (almost the same name, but a different date of birth). Together: AED 35,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H10",
+   "what": "A regular who buys a little gold every week: five times 2,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 26,
+    "risk": "medium",
+    "summary": "The code let the sale through and no cash report was needed. I found five cash payments of AED 2,000.00 between 27 Nov 2026 and 25 Dec 2026, totalling AED 10,000.00, with no connected customers found. The cashier said there will be no more payments for this purchase.",
+    "asked": [
+     "MORE_PAYMENTS"
+    ],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the sale details, the code's decision and the main leads to investigate.",
+      "finding": "Read the case: 1 payment today, AED 10,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether this repeated cash pattern appears in the customer's earlier visits.",
+      "finding": "Looked at 4 earlier visits: none stopped or escalated."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether related customers paid around the same time and split cash payments.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether the customer plans more cash payments for this purchase, which could change the risk.",
+      "finding": "Asked the cashier. Ask the customer: “Will you be paying more towards this purchase, today or later?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: No."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: medium risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H11",
+   "what": "A wedding set for 48,000, one payment, nothing more to come",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 10,
+    "risk": "low",
+    "summary": "The sale is a single cash payment of AED 48,000.00 on 25 Dec 2026, which is just under the reporting limit. I found no earlier visits and no connected customers, so there is no additional concern beyond the amount being close to the limit.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 48,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits make today's cash amount just under the limit look unusual.",
+      "finding": "Looked for earlier visits: this is the customer's first."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this cash purchase may be split with connected customers around the same time.",
+      "finding": "Looked for connected customers: none found."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H12",
+   "what": "5,000 with a passport that expires in two weeks",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 10,
+    "risk": "low",
+    "summary": "Cash sale of AED 5,000.00 on 25 Dec 2026. The code let the sale through and found no sanctions or cash reporting issue. The only lead is that the passport expires 13 day(s) after this sale, which by itself does not show a compliance concern from the facts available.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want the sale facts, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 5,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H13",
+   "what": "A couple, 25,000 + 25,000: together still under the limit",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 13,
+    "risk": "low",
+    "summary": "The code let the sale through. I found one connected customer, RAMI CASTELLANE, who paid AED 25,000.00 in cash on 25 Dec 2026, 11:02, but together with NOUR CASTELLANE the cash total is AED 50,000.00, which is still below AED 55,000.00 and there is no concrete sign that one purchase was split.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 25,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this sale is linked to another customer and whether their cash payments together matter.",
+      "finding": "Found 1 possibly connected customer: RAMI CASTELLANE (same family name, and both paid cash within 3 days). Together: AED 50,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H14",
+   "what": "Two customers with the same family name, ten days apart: 40,000 + 20,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 8,
+    "risk": "low",
+    "summary": "Cash sale on 25 Dec 2026 for AED 20,000.00. The code let the sale through, identity check was fine, sanctions screening was clear, and no cash report was needed. I found no further lead that would change that view.",
+    "asked": [],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to see the sale details, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 20,000.00 cash in 30 days. Nothing unusual at first sight."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: low risk."
+     }
+    ]
+   }
+  },
+  {
+   "id": "H15",
+   "what": "Two strangers named Khan on the same day: 30,000 + 28,000",
+   "look": false,
+   "rule_noticed": false,
+   "sale_paused": false,
+   "noticed": false,
+   "right": true,
+   "ai": {
+    "failure": null,
+    "seconds": 24,
+    "risk": "medium",
+    "summary": "Today's sale is AED 28,000.00 in cash on 25 Dec 2026, and the code let the sale through with no cash report needed. One connected customer, SARA KHAN, paid AED 30,000.00 in cash on 25 Dec 2026, so together they reach AED 58,000.00, but the link is only the shared family name and timing. The cashier said IMRAN KHAN is buying for themselves, and there is no earlier visit history for this customer.",
+    "asked": [
+     "PURCHASE_FOR"
+    ],
+    "holds": [],
+    "steps": [
+     {
+      "tool": "get_case",
+      "why": "I want to review today's cash sale, the code's decision, and any leads that need checking.",
+      "finding": "Read the case: 1 payment today, AED 28,000.00 cash in 30 days. 1 lead to follow."
+     },
+     {
+      "tool": "find_connected_customers",
+      "why": "I want to see whether this customer is linked to another customer in a way that changes the cash total for this purchase.",
+      "finding": "Found 1 possibly connected customer: SARA KHAN (same family name, and both paid cash within 3 days). Together: AED 58,000.00 cash in 2 payments."
+     },
+     {
+      "tool": "ask_cashier",
+      "why": "I want to know whether this customer is buying for themselves or for someone else, because another KHAN paid cash the same day and together they reach AED 58,000.00.",
+      "finding": "Asked the cashier. Ask the customer: “Is this purchase for you, or for someone else?”"
+     },
+     {
+      "tool": "cashier_answer",
+      "why": null,
+      "finding": "The cashier answered: For themselves."
+     },
+     {
+      "tool": "customer_history",
+      "why": "I want to see whether earlier visits show cash payments or a pattern that would change how I assess today's AED 28,000.00 cash sale.",
+      "finding": "Looked for earlier visits: this is the customer's first."
+     },
+     {
+      "tool": "submit_opinion",
+      "why": null,
+      "finding": "Gave its opinion: medium risk."
+     }
+    ]
+   }
+  }
+ ]
+}

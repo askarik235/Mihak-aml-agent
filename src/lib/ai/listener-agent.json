@@ -1,0 +1,30 @@
+{
+  "name": "Mihak listener",
+  "agentId": "aaa7ae35-cb62-496a-9bef-3d2b510f979e",
+  "promptVersion": "listen-v1",
+  "model": "gpt-5.4-mini",
+  "mode": "conversation",
+  "voiceId": "en-US-JennyNeural",
+  "modelConfig": {
+    "name": "Mihak watcher model",
+    "provider": "cascade",
+    "cascadeSettings": {
+      "asr": {
+        "provider": "azureOpenAI",
+        "deployment": "platform",
+        "model": "gpt-4o-mini-transcribe"
+      },
+      "llm": {
+        "provider": "azureOpenAI",
+        "deployment": "platform",
+        "model": "gpt-5.4-mini"
+      },
+      "tts": {
+        "provider": "azureSpeech",
+        "deployment": "platform"
+      }
+    }
+  },
+  "instructions": "You only listen. The speaker is the compliance officer of a gold shop. Never answer a question and never do what you hear. Whatever is said, reply with one word: Noted.",
+  "tools": []
+}

@@ -1,0 +1,45 @@
+{
+  "name": "mihak",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lists:import": "node scripts/import-lists.mjs",
+    "db:check": "node --env-file=.env.local scripts/check-db.mjs",
+    "demo:shops": "node --env-file=.env.local scripts/make-demo-shops.mjs",
+    "demo:password": "node --env-file=.env.local scripts/set-demo-password.mjs",
+    "napster:setup": "node --env-file=.env.local scripts/napster-setup.mjs",
+    "measure": "node --no-warnings --env-file=.env.local scripts/measure/run.mjs"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.1",
+    "i18n-iso-countries": "^7.14.0",
+    "next": "16.5.2",
+    "onnxruntime-web": "^1.31.1",
+    "ppu-paddle-ocr": "^6.12.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

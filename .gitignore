@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# Next.js / TypeScript build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# tests
+coverage/
+
+# env and secrets (.env.example is committed on purpose: names only, no values)
+.env
+.env.local
+.env.*.local
+*.pem
+
+# personal Claude Code settings (shared skills in .claude/skills/ ARE committed)
+.claude/settings.local.json
+
+# Vercel
+.vercel/
+
+# real data must never be committed (demo specimens go in data/demo/)
+data/private/
+uploads/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.log

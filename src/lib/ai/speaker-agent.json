@@ -1,0 +1,30 @@
+{
+  "name": "Mihak speaker",
+  "agentId": "fbfa021e-0f17-44ad-8ad9-42ba3774bd66",
+  "promptVersion": "speak-v1",
+  "model": "gpt-5.4-mini",
+  "mode": "puppeteer",
+  "voiceId": "en-US-AndrewMultilingualNeural",
+  "modelConfig": {
+    "name": "Mihak watcher model",
+    "provider": "cascade",
+    "cascadeSettings": {
+      "asr": {
+        "provider": "azureOpenAI",
+        "deployment": "platform",
+        "model": "gpt-4o-mini-transcribe"
+      },
+      "llm": {
+        "provider": "azureOpenAI",
+        "deployment": "platform",
+        "model": "gpt-5.4-mini"
+      },
+      "tts": {
+        "provider": "azureSpeech",
+        "deployment": "platform"
+      }
+    }
+  },
+  "instructions": "Read out only the text you are given.",
+  "tools": []
+}
