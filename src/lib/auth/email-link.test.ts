@@ -13,9 +13,11 @@ const fake = vi.hoisted(() => ({
   filters: [] as unknown[][],
   otp: [] as unknown[],
   signedOut: [] as unknown[],
+  mayTry: true,
 }));
 
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/auth/login-limit", () => ({ mayTryEmailLink: async () => fake.mayTry, mayTryLogin: async () => fake.mayTry }));
 vi.mock("@/lib/supabase/server", () => ({
   supabaseAdmin: () => ({
     from: (table: string) => {
@@ -65,7 +67,7 @@ const { signInFromEmail } = await import("@/app/login/actions");
 beforeEach(() => {
   Object.assign(fake, {
     officers: [{ id: USER }], role: "compliance_officer", linkError: null, otpError: null,
-    linkFor: [], filters: [], otp: [], signedOut: [],
+    linkFor: [], filters: [], otp: [], signedOut: [], mayTry: true,
   });
   vi.spyOn(console, "warn").mockImplementation(() => {});
   vi.spyOn(console, "error").mockImplementation(() => {});
@@ -115,6 +117,11 @@ describe("signInFromEmail", () => {
   it("sends a used or expired code on to the case, which asks for the password", async () => {
     fake.otpError = { code: "otp_expired" };
     await expect(signInFromEmail(`#${CASE}.${CODE}`)).rejects.toThrow(`REDIRECT /review/${CASE}`);
+  });
+  it("leaves the code alone after too many presses, and opens the case without signing in", async () => {
+    fake.mayTry = false;
+    await expect(signInFromEmail(`#${CASE}.${CODE}`)).rejects.toThrow(`REDIRECT /review/${CASE}`);
+    expect(fake.otp).toEqual([]);
   });
   it("doesn't try a link that isn't ours", async () => {
     await expect(signInFromEmail("#nonsense")).rejects.toThrow("REDIRECT /login");

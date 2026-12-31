@@ -22,5 +22,12 @@ export async function mayTryLogin(email: string): Promise<boolean> {
   return error ? true : data === true;
 }
 
+/**
+ * The same brake for the button in the alert email: 10 presses per address in
+ * 15 minutes. Supabase counts wrong codes for our whole server, so without
+ * this a stranger sending made-up codes could stop it working for every officer.
+ */
+export const mayTryEmailLink = () => mayTryLogin("email-link");
+
 // With our key, so nobody who sees the table can work out the address again.
 const scramble = (text: string) => createHmac("sha256", serverEnv().SUPABASE_SECRET_KEY).update(text).digest("hex");

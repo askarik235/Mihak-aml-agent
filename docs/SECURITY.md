@@ -41,6 +41,17 @@ What it may do is limited by code anyway.
 
 Earlier the same day: nobody can show Mihak inside their own page, and voice stops at 50 presses a day.
 
+## Checked again on 31 December
+
+Before the code went public: every file version of both repositories searched for the real keys (none), the live site
+and the database tried again from outside (all refused). Two moderate holes in a package that only checks our code while
+programming were updated away. Three small gaps closed:
+
+- **The button in the alert email** had no limit. A stranger sending made-up codes could have used up Supabase's limit for
+  every officer. Now 10 presses per address in 15 minutes; after that the case page asks for the password.
+- **The public health page** asked the database on every call. Now at most once in 10 seconds per server.
+- **Headers:** the app stays out of search engines, and other sites can't load its files or keep hold of its window.
+
 ## Known limits
 
 - **The passport is read in the cashier's browser.** A cashier who can program could send made-up text. The

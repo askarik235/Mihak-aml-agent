@@ -4,7 +4,7 @@
 // other sites (CSRF). Still, treat every input as hostile.
 import { redirect } from "next/navigation";
 import { LOGIN_ERROR, loginSchema, parseEmailLinkHash, safeNextPath, TOO_MANY_TRIES } from "@/lib/auth/login";
-import { mayTryLogin } from "@/lib/auth/login-limit";
+import { mayTryEmailLink, mayTryLogin } from "@/lib/auth/login-limit";
 import { supabaseAuth } from "@/lib/supabase/auth";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
@@ -46,6 +46,8 @@ export async function signIn(_prev: LoginState, formData: FormData): Promise<Log
 export async function signInFromEmail(hash: string): Promise<void> {
   const link = parseEmailLinkHash(hash);
   if (!link) redirect("/login");
+  // Too many: leave the code alone. The case page asks for the password instead.
+  if (!(await mayTryEmailLink())) redirect(`/review/${link.caseId}`);
 
   const supabase = await supabaseAuth();
   const { data, error } = await supabase.auth.verifyOtp({ type: "magiclink", token_hash: link.code });

@@ -24,6 +24,9 @@ const securityHeaders = [
   { key: "X-Frame-Options", value: "DENY" }, // the same, for old browsers
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "same-origin" }, // case ids in our addresses stay with us
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin" }, // a page that opens Mihak gets no hold on its window
+  { key: "Cross-Origin-Resource-Policy", value: "same-origin" }, // other sites can't load our files into theirs
+  { key: "X-Robots-Tag", value: "noindex, nofollow" }, // a staff tool: keep it out of search engines
   { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=(), payment=(), usb=()" },
 ];
 
