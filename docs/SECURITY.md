@@ -52,6 +52,9 @@ programming were updated away. Three small gaps closed:
 - **The public health page** asked the database on every call. Now at most once in 10 seconds per server.
 - **Headers:** the app stays out of search engines, and other sites can't load its files or keep hold of its window.
 
+On 1 January 2027, Supabase's Security Advisor showed one more: anyone could call Supabase's own helper function
+`rls_auto_enable()`, but only got an error back. Now the call is refused (migration 0013).
+
 ## Known limits
 
 - **The passport is read in the cashier's browser.** A cashier who can program could send made-up text. The
